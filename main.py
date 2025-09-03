@@ -25,9 +25,9 @@ app = FastAPI(
 #   "target": "hello"
 # }
 
-# class TwoSumRequest(BaseModel):
-#     nums:
-#     target:
+class TwoSumRequest(BaseModel):
+    nums: List[int]
+    target: int
 
 
 
@@ -41,20 +41,27 @@ app = FastAPI(
 #   "error": null
 # }
 
-# class TwoSumResponse(BaseModel):
-#     result: 
-#     error: 
+class TwoSumResponse(BaseModel):
+    result: Optional[List[int]] = None
+    error: Optional[str] = None
 
 
 # FastAPI route handler / endpoint function
 
-# @app.post("/two_sum", response_model=TwoSumResponse)
+@app.post("/two_sum", response_model=TwoSumResponse)
 
 # Whenever someone sends a POST request to the path /two_sum, run the function below
 
-# def two_sum(req: TwoSumRequest):
-#     """Solve the Two Sum problem as an API endpoint"""
+def two_sum(req: TwoSumRequest):
+    """Solve the Two Sum problem as an API endpoint"""
 
-    # # Add your LeetCode Logic in here!
+    # Add your LeetCode Logic in here!
+    dict={}
+    for i in range(len(req.nums)):
+        compliment = req.target - req.nums[i]
+        if compliment not in dict:
+            dict[req.nums[i]]=i
+        else:
+            return TwoSumResponse(result=[dict[compliment],i])
     
-    # return {"error": "No two sum solution found"}
+    return TwoSumResponse(error="No two sum solution found")
