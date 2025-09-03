@@ -1,4 +1,4 @@
-# LeetCode to Production (Workshop Demo)
+# LeetCode to Production
 
 This project demonstrates how to turn a LeetCode problem into a production-ready microservice using **FastAPI**.
 
